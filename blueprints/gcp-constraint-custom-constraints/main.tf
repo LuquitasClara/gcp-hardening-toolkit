@@ -161,9 +161,10 @@ module "iam_no_public_bindings_constraint" {
 }
 
 module "sql_ssl_enforcement_constraint" {
-  count  = var.enable_sql_ssl_enforcement_constraint ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/sql/sql-ssl-enforcement-constraint"
-  parent = var.parent
+  count               = var.enable_sql_ssl_enforcement_constraint ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/sql/sql-ssl-enforcement-constraint"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }
 
 module "storage_locked_retention_constraint" {
@@ -173,7 +174,8 @@ module "storage_locked_retention_constraint" {
 }
 
 module "alloydb_private_ip_constraint" {
-  count  = var.enable_alloydb_private_ip_constraint ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/alloydb/private-ip-constraint"
-  parent = var.parent
+  count               = var.enable_alloydb_private_ip_constraint ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/alloydb/private-ip-constraint"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }

@@ -168,9 +168,10 @@ Each module in `main.tf` is wrapped in a conditional count:
 
 ```hcl
 module "sql_mysql_constraints" {
-  count  = var.enable_sql_mysql_constraints ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/sql/mysql"
-  parent = var.parent
+  count               = var.enable_sql_mysql_constraints ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/sql/mysql"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }
 ```
 

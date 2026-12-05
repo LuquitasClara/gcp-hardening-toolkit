@@ -60,33 +60,38 @@ locals {
 }
 
 module "sql_mysql_constraints" {
-  count  = var.enable_sql_mysql_constraints ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/sql/mysql"
-  parent = var.parent
+  count               = var.enable_sql_mysql_constraints ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/sql/mysql"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }
 
 module "sql_postgresql_constraints" {
-  count  = var.enable_sql_postgresql_constraints ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/sql/postgresql"
-  parent = var.parent
+  count               = var.enable_sql_postgresql_constraints ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/sql/postgresql"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }
 
 module "sql_sqlserver_constraints" {
-  count  = var.enable_sql_sqlserver_constraints ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/sql/sqlserver"
-  parent = var.parent
+  count               = var.enable_sql_sqlserver_constraints ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/sql/sqlserver"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }
 
 module "alloydb_private_ip_constraints" {
-  count  = var.enable_alloydb_constraints ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/alloydb/private-ip-constraint"
-  parent = var.parent
+  count               = var.enable_alloydb_constraints ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/alloydb/private-ip-constraint"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }
 
 module "alloydb_logging_constraints" {
-  count  = var.enable_alloydb_constraints ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/alloydb/logging-constraints"
-  parent = var.parent
+  count               = var.enable_alloydb_constraints ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/alloydb/logging-constraints"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }
 
 module "dns_dnssec_enabled_constraint" {
