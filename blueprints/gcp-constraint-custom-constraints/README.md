@@ -101,9 +101,10 @@ Each module in `main.tf` uses a `count` parameter tied to a boolean variable:
 
 ```hcl
 module "dnssec_enabled_constraint" {
-  count  = var.enable_dns_constraint ? 1 : 0  # Only creates if true
-  source = "./modules/dns/dnssec-enabled-constraint"
-  parent = var.parent
+  count               = var.enable_dns_constraint ? 1 : 0  # Only creates if true
+  source              = "./modules/dns/dnssec-enabled-constraint"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }
 ```
 

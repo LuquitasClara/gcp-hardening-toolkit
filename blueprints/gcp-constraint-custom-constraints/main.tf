@@ -94,7 +94,8 @@ module "storage_bucket_versioning_constraint" {
 
   source = "../../modules/gcp-custom-constraints/storage/bucket-versioning-constraint"
 
-  parent = var.parent
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 
 }
 
@@ -106,7 +107,8 @@ module "vpc_private_google_access_constraint" {
 
   source = "../../modules/gcp-custom-constraints/vpc/private-google-access-constraint"
 
-  parent = var.parent
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 
 }
 
@@ -116,7 +118,8 @@ module "vpc_custom_mode_vpc_constraint" {
 
   source = "../../modules/gcp-custom-constraints/vpc/custom-mode-vpc-constraint"
 
-  parent = var.parent
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 
 }
 
@@ -168,9 +171,10 @@ module "sql_ssl_enforcement_constraint" {
 }
 
 module "storage_locked_retention_constraint" {
-  count  = var.enable_storage_locked_retention_constraint ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/storage/gcs-locked-retention-constraint"
-  parent = var.parent
+  count               = var.enable_storage_locked_retention_constraint ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/storage/gcs-locked-retention-constraint"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }
 
 module "alloydb_private_ip_constraint" {

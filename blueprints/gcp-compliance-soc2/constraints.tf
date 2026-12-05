@@ -111,16 +111,18 @@ module "dns_policy_logging_constraint" {
 # BigQuery Constraints
 module "bq_dataset_cmek_constraint" {
 
-  count  = var.enable_bq_dataset_cmek_constraint ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/bigquery/bq-dataset-cmek-constraint"
-  parent = var.parent
+  count               = var.enable_bq_dataset_cmek_constraint ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/bigquery/bq-dataset-cmek-constraint"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }
 
 # Dataproc Constraints
 module "dataproc_cmek_constraint" {
-  count  = var.enable_dataproc_cmek_constraint ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/dataproc/dataproc-cmek-constraint"
-  parent = var.parent
+  count               = var.enable_dataproc_cmek_constraint ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/dataproc/dataproc-cmek-constraint"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }
 
 module "instance_no_default_sa_constraint" {
