@@ -126,7 +126,8 @@ module "compute_backend_service_logging_constraint" {
 
   source = "../../modules/gcp-custom-constraints/compute/backend-service-logging-constraint"
 
-  parent = var.parent
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 
 }
 
@@ -136,7 +137,8 @@ module "compute_firewall_policy_logging_constraint" {
 
   source = "../../modules/gcp-custom-constraints/compute/firewall-logging-constraint"
 
-  parent = var.parent
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 
 }
 
@@ -146,7 +148,8 @@ module "compute_firewall_no_public_access_constraint" {
 
   source = "../../modules/gcp-custom-constraints/compute/firewall-no-public-access-constraint"
 
-  parent = var.parent
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 
 }
 

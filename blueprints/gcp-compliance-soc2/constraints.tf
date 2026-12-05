@@ -119,21 +119,24 @@ module "dataproc_cmek_constraint" {
 }
 
 module "instance_no_default_sa_constraint" {
-  count  = var.enable_instance_no_default_sa_constraint ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/compute/instance-no-default-sa-constraint"
-  parent = var.parent
+  count               = var.enable_instance_no_default_sa_constraint ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/compute/instance-no-default-sa-constraint"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }
 
 module "instance_no_default_sa_full_scopes_constraint" {
-  count  = var.enable_instance_no_default_sa_full_scopes_constraint ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/compute/instance-no-default-sa-full-scopes-constraint"
-  parent = var.parent
+  count               = var.enable_instance_no_default_sa_full_scopes_constraint ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/compute/instance-no-default-sa-full-scopes-constraint"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }
 
 module "instance_no_ip_forwarding_constraint" {
-  count  = var.enable_instance_no_ip_forwarding_constraint ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/compute/instance-no-ip-forwarding-constraint"
-  parent = var.parent
+  count               = var.enable_instance_no_ip_forwarding_constraint ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/compute/instance-no-ip-forwarding-constraint"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }
 
 # DNS Constraints
