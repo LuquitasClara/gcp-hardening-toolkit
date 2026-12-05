@@ -19,7 +19,7 @@ terraform {
   required_providers {
     google = {
       source  = "hashicorp/google"
-      version = ">= 5.45.2"
+      version = ">= 6.22.0"
     }
   }
 }
@@ -28,6 +28,35 @@ provider "google" {
   user_project_override = true
   billing_project       = var.billing_project
   project               = var.project_id
+}
+
+# Custom constraints can only be defined at the organization level, while the
+# policies that enforce them are set on var.parent. The organization is derived
+# from var.parent, so no extra input is needed.
+locals {
+  parent_type = split("/", var.parent)[0]
+  parent_id   = split("/", var.parent)[1]
+}
+
+data "google_folder" "parent" {
+  count               = local.parent_type == "folders" ? 1 : 0
+  folder              = var.parent
+  lookup_organization = true
+}
+
+data "google_project_ancestry" "parent" {
+  count   = local.parent_type == "projects" ? 1 : 0
+  project = local.parent_id
+}
+
+locals {
+  project_org_id = try(data.google_project_ancestry.parent[0].org_id, null)
+
+  organization = (
+    local.parent_type == "organizations" ? var.parent :
+    local.parent_type == "folders" ? one(data.google_folder.parent[*].organization) :
+    local.project_org_id != null && local.project_org_id != "" ? "organizations/${local.project_org_id}" : null
+  )
 }
 
 module "sql_mysql_constraints" {
@@ -61,15 +90,17 @@ module "alloydb_logging_constraints" {
 }
 
 module "dns_dnssec_enabled_constraint" {
-  count  = var.enable_dns_constraint ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/dns/dnssec-enabled-constraint"
-  parent = var.parent
+  count               = var.enable_dns_constraint ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/dns/dnssec-enabled-constraint"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }
 
 module "dns_policy_logging_constraint" {
-  count  = var.enable_dns_policy_logging_constraint ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/dns/dns-policy-logging-constraint"
-  parent = var.parent
+  count               = var.enable_dns_policy_logging_constraint ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/dns/dns-policy-logging-constraint"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }
 
 # BigQuery Constraints
@@ -107,7 +138,8 @@ module "instance_no_ip_forwarding_constraint" {
 
 # DNS Constraints
 module "dnssec_no_rsasha1_constraint" {
-  count  = var.enable_dnssec_no_rsasha1_constraint ? 1 : 0
-  source = "../../modules/gcp-custom-constraints/dns/dnssec-no-rsasha1-constraint"
-  parent = var.parent
+  count               = var.enable_dnssec_no_rsasha1_constraint ? 1 : 0
+  source              = "../../modules/gcp-custom-constraints/dns/dnssec-no-rsasha1-constraint"
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 }

@@ -70,7 +70,8 @@ module "dns_dnssec_enabled_constraint" {
 
   source = "../../modules/gcp-custom-constraints/dns/dnssec-enabled-constraint"
 
-  parent = var.parent
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 
 }
 
@@ -80,7 +81,8 @@ module "dns_policy_logging_constraint" {
 
   source = "../../modules/gcp-custom-constraints/dns/dns-policy-logging-constraint"
 
-  parent = var.parent
+  constraint_parent   = local.organization
+  constraint_apply_to = var.parent
 
 }
 
